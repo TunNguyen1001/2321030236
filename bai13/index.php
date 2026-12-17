@@ -87,6 +87,11 @@
                 case "capnhatphim":
                     include("capnhatphim.php");
                     break;
+                case "dangxuat":
+                    session_destroy();
+                    header('location: dangnhap.php');
+                    break;
+
             } 
         }
     ?>

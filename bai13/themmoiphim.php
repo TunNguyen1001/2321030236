@@ -1,22 +1,27 @@
 <?php
     if(isset($_POST['tenPhim']) && 
         isset($_POST['thoiLuong']) &&
-        isset($_POST['namSanXuat']) &&
+        isset($_POST['nam']) &&
         isset($_POST['theLoai']) &&
         isset($_POST['daoDienId'])){
             $tenPhim = $_POST['tenPhim'];
             $thoiLuong = $_POST['thoiLuong'];
-            $namSanXuat = $_POST['namSanXuat'];
+            $nam = $_POST['nam'];
+            $gioiThieu = $_POST['gioiThieu'];
             $theLoai = $_POST['theLoai'];
             $daoDienId = $_POST['daoDienId'];
             if(!empty($tenPhim) &&
             !empty($thoiLuong) &&
-            !empty($namSanXuat) &&
+            !empty($nam) &&
+            !empty($gioiThieu) &&
             !empty($theLoai) &&
             !empty($daoDienId)){
-                $sql = "INSERT INTO `phim`(`ten_phim`, `thoi_luong`, `nam_san_xuat`, `the_loai`, `dao_dien_id`) VALUES ('$tenPhim','$thoiLuong','$namSanXuat','$theLoai','$daoDienId')";
+                $sql = "INSERT INTO `phim`(`ten_phim`, `thoi_luong`, `nam_san_xuat`, `gioi_thieu`, `the_loai`, `dao_dien_id`) VALUES ('$tenPhim','$thoiLuong','$nam','$gioiThieu','$theLoai','$daoDienId')";
 
                 if(mysqli_query($conn, $sql)){
+                    $phimId = mysqli_insert_id($conn);
+                    $sqlTheLoai = "INSERT INTO `phim_the_loai`(`phim_id`, `the_loai_id`) VALUES ('$phimId','$theLoai')";
+                    mysqli_query($conn, $sqlTheLoai);
                     header("location: index.php?trang=phim");
                 }
                 else{
@@ -47,17 +52,38 @@
             <input name="thoiLuong" type="text">
         </div>
         <div>
-            <p>Năm sản xuất</p>
-            <input name="namSanXuat" type="text">
+            <p>Năm</p>
+            <input name="nam" type="number">
+        </div>
+        <div>
+            <p>Giới thiệu</p>
+            <textarea name="gioiThieu"></textarea>
         </div>
         <div>
             <p>Thể loại</p>
-            <input name="theLoai" type="text">
+            <select name="theLoai" id="">
+                 <?php
+                    $sqlTheLoai = "select * from the_loai";
+                    $ketQuaTheLoai = mysqli_query($conn, $sqlTheLoai);
+                    while($row = mysqli_fetch_assoc($ketQuaTheLoai)){     
+                ?>
+                    <option value="<?php echo $row['id'] ?>"><?php echo $row['ten_the_loai'] ?></option>
+                <?php } ?>
+            </select>
         </div>
         <div>
             <p>Đạo diễn</p>
-            <input name="daoDienId" type="number">
+            <select name="daoDienId" id="">
+                 <?php
+                    $sqlDaoDien = "select * from dao_dien";
+                    $ketQuaDaoDien= mysqli_query($conn, $sqlDaoDien);
+                    while($row = mysqli_fetch_assoc($ketQuaDaoDien)){     
+                ?>
+                    <option value="<?php echo $row['id'] ?>"><?php echo $row['ten_dao_dien'] ?></option>
+                <?php } ?>
+            </select>
         </div>
+      
         <div>
            <button>Thêm</button>
         </div>

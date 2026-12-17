@@ -6,24 +6,29 @@
     $phim = mysqli_fetch_assoc($ketQua);
     if(isset($_POST['tenPhim']) && 
         isset($_POST['thoiLuong']) &&
-        isset($_POST['namSanXuat']) &&
+        isset($_POST['nam']) &&
+        isset($_POST['gioiThieu']) &&
         isset($_POST['theLoai']) &&
         isset($_POST['daoDienId'])){
             $tenPhim = $_POST['tenPhim'];
             $thoiLuong = $_POST['thoiLuong'];
-            $namSanXuat = $_POST['namSanXuat'];
+            $nam = $_POST['nam'];
+            $gioiThieu = $_POST['gioiThieu'];
             $theLoai = $_POST['theLoai'];
             $daoDienId = $_POST['daoDienId'];
             if(!empty($tenPhim) &&
             !empty($thoiLuong) &&
-            !empty($namSanXuat) &&
+            !empty($nam) &&
+            !empty($gioiThieu) &&
             !empty($theLoai) &&
             !empty($daoDienId)){
                 $sql = "UPDATE `phim` 
-                SET `ten_phim`='$tenPhim',`thoi_luong`='$thoiLuong',`nam_san_xuat`='$namSanXuat',`the_loai`='$theLoai',`dao_dien_id`='$daoDienId' 
+                SET `ten_phim`='$tenPhim',`thoi_luong`='$thoiLuong',`nam_san_xuat`='$nam',`gioi_thieu`='$gioiThieu',`the_loai`='$theLoai',`dao_dien_id`='$daoDienId' 
                 WHERE `id`='$id'";
 
                 if(mysqli_query($conn, $sql)){
+                    $sqlTheLoai = "UPDATE `phim_the_loai` SET `the_loai_id`='$theLoai' WHERE `phim_id`='$id'";
+                    mysqli_query($conn, $sqlTheLoai);
                     header("location: index.php?trang=phim");
                 }
                 else{
@@ -58,7 +63,11 @@
         </div>
         <div>
             <p>Năm sản xuất</p>
-            <input name="namSanXuat" value="<?php echo $phim['nam_san_xuat'] ?>" type="text">
+            <input name="nam" value="<?php echo $phim['nam_san_xuat'] ?>" type="text">
+        </div>
+        <div>
+            <p>Giới thiệu</p>
+            <textarea name="gioiThieu"><?php echo $phim['gioi_thieu'] ?></textarea>
         </div>
         <div>
             <p>Thể loại</p>
