@@ -42,16 +42,16 @@ var danhSachVid = [
         },
         {
             id: 7,
-            ten: "Adventure time",
+            ten: "ZombieVerse",
             duongDanAnh: "images2.jpg",
-            duongDanYoutube:"https://www.youtube.com/embed/tNZG1aLBATY?si=KzrFUt3lqicHTGF2"
+            duongDanYoutube:"https://www.youtube.com/embed/ARmXaUm_H34?si=fL5w7ZxVaOG6DEZn"
 
         },
         {
             id: 8,
-            ten: "Adventure time",
+            ten: "Squid Game",
             duongDanAnh: "images3.jpg",
-            duongDanYoutube:"https://www.youtube.com/embed/tNZG1aLBATY?si=KzrFUt3lqicHTGF2"
+            duongDanYoutube:"https://www.youtube.com/embed/B7h331PDlag?si=ALWnZfN_qLis5zEr"
 
         },
         {

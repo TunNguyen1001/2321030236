@@ -1,0 +1,120 @@
+
+/* ==================================
+   OSTICKET - DARK MODE
+   ================================== */
+
+html.osticket-dark-mode,
+html.osticket-dark-mode body {
+    background: #17191f !important;
+    color: #e5e7eb !important;
+}
+
+/* Nội dung chính */
+html.osticket-dark-mode #container,
+html.osticket-dark-mode #content,
+html.osticket-dark-mode #main,
+html.osticket-dark-mode .content,
+html.osticket-dark-mode .main-content {
+    background-color: #17191f !important;
+    color: #e5e7eb !important;
+}
+
+/* Các khung nội dung */
+html.osticket-dark-mode .panel,
+html.osticket-dark-mode .well,
+html.osticket-dark-mode .card,
+html.osticket-dark-mode .box,
+html.osticket-dark-mode fieldset {
+    background-color: #222630 !important;
+    color: #e5e7eb !important;
+    border-color: #3b4250 !important;
+}
+
+/* Thanh điều hướng */
+html.osticket-dark-mode header,
+html.osticket-dark-mode nav,
+html.osticket-dark-mode #header,
+html.osticket-dark-mode #nav,
+html.osticket-dark-mode #sub_nav {
+    background-color: #20242d !important;
+    color: #f1f5f9 !important;
+}
+
+/* Chữ */
+html.osticket-dark-mode h1,
+html.osticket-dark-mode h2,
+html.osticket-dark-mode h3,
+html.osticket-dark-mode h4,
+html.osticket-dark-mode label,
+html.osticket-dark-mode p,
+html.osticket-dark-mode span,
+html.osticket-dark-mode td,
+html.osticket-dark-mode th {
+    color: inherit;
+}
+
+/* Liên kết */
+html.osticket-dark-mode a {
+    color: #7db8ff !important;
+}
+
+/* Bảng */
+html.osticket-dark-mode table,
+html.osticket-dark-mode tr,
+html.osticket-dark-mode td,
+html.osticket-dark-mode th {
+    background-color: transparent;
+    border-color: #3b4250 !important;
+}
+
+html.osticket-dark-mode table {
+    color: #e5e7eb !important;
+}
+
+/* Ô nhập liệu */
+html.osticket-dark-mode input,
+html.osticket-dark-mode select,
+html.osticket-dark-mode textarea {
+    background-color: #292e39 !important;
+    color: #f1f5f9 !important;
+    border-color: #4b5563 !important;
+}
+
+html.osticket-dark-mode input::placeholder,
+html.osticket-dark-mode textarea::placeholder {
+    color: #a1a1aa !important;
+}
+
+/* Nút */
+html.osticket-dark-mode button,
+html.osticket-dark-mode .button {
+    border-color: #4b5563;
+}
+
+/* Khu vực chân trang */
+html.osticket-dark-mode footer,
+html.osticket-dark-mode #footer {
+    background-color: #20242d !important;
+    color: #cbd5e1 !important;
+}
+
+/* Nút chuyển đổi */
+#osticket-theme-toggle {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 999999;
+    border: 1px solid #64748b;
+    border-radius: 30px;
+    padding: 11px 17px;
+    background: #20242d;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+}
+
+#osticket-theme-toggle:hover {
+    opacity: 0.85;
+}

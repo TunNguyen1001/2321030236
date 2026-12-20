@@ -59,6 +59,10 @@ if (osTicket::is_ie())
         echo "\n\t".implode("\n\t", $headers)."\n";
     }
     ?>
+  
+<link rel="stylesheet" href="<?php echo ROOT_PATH; ?>css/custom-dark-mode.css?v=2">
+<script src="<?php echo ROOT_PATH; ?>js/custom-dark-mode.js?v=2" defer></script>
+
 </head>
 <body>
 <div id="container">
